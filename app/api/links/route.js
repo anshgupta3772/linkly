@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { nanoid } from "nanoid";
+import { auth } from "@/auth";
 import connectDB from "@/lib/mongodb";
 import Link from "@/lib/models/Link";
 import { validateUrl, validateAlias } from "@/lib/validation";
@@ -9,9 +10,20 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { success: false, message: "Please sign in" },
+        { status: 401 }
+      );
+    }
+
     await connectDB();
 
-    const links = await Link.find()
+    const links = await Link.find({
+      userId: session.user.id,
+    })
       .sort({ createdAt: -1 })
       .lean();
 
@@ -31,6 +43,15 @@ export async function GET() {
 
 export async function POST(request) {
   try {
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { success: false, message: "Please sign in" },
+        { status: 401 }
+      );
+    }
+
     await connectDB();
 
     const body = await request.json();
@@ -76,6 +97,7 @@ export async function POST(request) {
     const link = await Link.create({
       originalUrl,
       shortCode,
+      userId: session.user.id,
     });
 
     return NextResponse.json(
