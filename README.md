@@ -40,15 +40,7 @@ A modern, full-stack URL shortener built with **Next.js, MongoDB and Tailwind CS
 | Lucide React | Icons |
 | Vercel | Deployment |
 
-## 📸 Screenshots
 
-<!-- Add your project screenshots here -->
-
-<!--
-![Linkly Dashboard](screenshots/dashboard.png)
-![Linkly Dark Mode](screenshots/dark-mode.png)
-![Linkly Link Management](screenshots/link-management.png)
--->
 
 ## 🚀 Getting Started
 
