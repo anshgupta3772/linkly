@@ -4387,3 +4387,63 @@ body {
   border-color: #e5e5eb !important;
   box-shadow: none !important;
 }
+
+/* =========================================
+   GOOGLE LOGIN REQUIRED MESSAGE
+========================================= */
+
+.login-required-box {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid rgba(101, 88, 232, 0.25);
+  border-radius: 13px;
+  background: rgba(101, 88, 232, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-required-box p {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.google-required-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: fit-content;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.google-required-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(101, 88, 232, 0.14);
+}
+
+.google-required-btn:active {
+  transform: scale(0.97);
+}
+
+.google-required-btn svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .google-required-btn {
+    width: 100%;
+  }
+}
+
