@@ -386,7 +386,7 @@ function resetWelcomePointer(event) {
             </div>
 
             <h1>
-              Make every link <span>count.</span>
+              <span className="welcome-base">Make every</span> <span className="welcome-highlight">link count.</span>
             </h1>
 
             <p>
